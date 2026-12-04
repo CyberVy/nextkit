@@ -1,6 +1,6 @@
-# nextkit
+# prisme
 
-**Nextkit** is a modern, cross-platform application framework designed with the philosophy that "The Web is the Application." It allows you to build a single codebase using web technologies and deploy it as a high-performance Web App, a Progressive Web App (PWA), and a Native Desktop/Mobile application.
+**Prisme** is a modern, cross-platform application framework designed with the philosophy that "The Web is the Application." It allows you to build a single codebase using web technologies and deploy it as a high-performance Web App, a Progressive Web App (PWA), and a Native Desktop/Mobile application.
 
 ## Features
 
@@ -24,12 +24,12 @@ Scaffold a new project using the interactive wizard (zero configuration required
 
 ```bash
 # Using npm
-npm create nextkit
+npm create prisme
 
 # Or using npx / pnpm / bun
-npx create-nextkit
-pnpm create nextkit
-bun create nextkit
+npx create-prisme
+pnpm create prisme
+bun create prisme
 ```
 
 When working inside this repository, you can run the interactive wizard directly:
@@ -42,17 +42,17 @@ npm run create -- ../my-app
 
 ### Attach to an Existing Project
 
-To add a Nextkit `frontend/` + `src-tauri/` client into an existing project (preserving its existing `src/` and `package.json`):
+To add a Prisme `frontend/` + `src-tauri/` client into an existing project (preserving its existing `src/` and `package.json`):
 
 ```bash
-npx nextkit attach ../my-existing-project
-# Or from inside Nextkit:
+npx prisme attach ../my-existing-project
+# Or from inside Prisme:
 npm run attach -- ../my-existing-project
 ```
 
 The `attach` command copies `frontend/`, `src-tauri/`, `public/`, `scripts/`, `cli/debug/`, and frontend tooling configs, keeps your existing `src/` untouched, excludes client/tooling paths (`frontend`, `src-tauri`, `cli`, `vite.config.ts`, etc.) from your existing root `tsconfig.json` (isolating `@/` via `frontend/tsconfig.json`), and merges missing client scripts and dependencies into `package.json`.
 
-## Getting Started (Developing Nextkit)
+## Getting Started (Developing Prisme)
 
 ### Prerequisites
 #### Web
@@ -81,7 +81,7 @@ Development scripts are managed via `package.json`.
 | Command               | Description                                                                   |
 |:----------------------|:------------------------------------------------------------------------------|
 | `npm run create`      | Launches the interactive project creation wizard.                             |
-| `npm run attach`      | Attaches a Nextkit client (`frontend/` + `src-tauri/`) to an existing project.|
+| `npm run attach`      | Attaches a Prisme client (`frontend/` + `src-tauri/`) to an existing project.|
 | `npm run dev`         | Starts the Vite dev server (port 4000), Service Worker watcher, and Debug Bridge. |
 | `npm run build`       | Builds the static export of the site and minifies the Service Worker.         |
 | `npm run start`       | Serves the production build locally (from the `dist` directory).              |

@@ -1,11 +1,11 @@
 {
-    "name": "nextkit",
+    "name": "prisme",
     "version": "0.1.0",
     "private": true,
-    "description": "Create Apps with NextKit",
+    "description": "Create Apps with Prisme",
     "bin": {
-        "create-nextkit": "./cli/dist/index.js",
-        "nextkit": "./cli/dist/index.js"
+        "create-prisme": "./cli/dist/index.js",
+        "prisme": "./cli/dist/index.js"
     },
     "type": "module",
     "scripts": {
@@ -52,5 +52,5 @@
         "typescript": "^7.0.2",
         "vite": "^8.2.2"
     },
-    "title": "NextKit"
+    "title": "Prisme"
 }

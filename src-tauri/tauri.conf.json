@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Nextkit",
+  "productName": "Prisme",
   "version": "0.1.0",
-  "identifier": "com.xsolutiontech.nextkit",
+  "identifier": "com.xsolutiontech.prisme",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:4000",
@@ -16,7 +16,7 @@
         "create": false,
         "visible": false,
         "url": "/",
-        "title": "Nextkit",
+        "title": "Prisme",
         "width": 800,
         "height": 600,
         "resizable": true,

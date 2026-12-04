@@ -202,12 +202,12 @@ async function resolve_install_choice(
 }
 
 function run_dependency_install(dest_path: string, pkg_manager: string) {
-    console.log(`[nextkit] Installing dependencies via ${pkg_manager}...`)
+    console.log(`[prisme] Installing dependencies via ${pkg_manager}...`)
     try {
         execSync(`${pkg_manager} install`, { cwd: dest_path, stdio: "inherit" })
-        console.log("[nextkit] Dependencies installed successfully.")
+        console.log("[prisme] Dependencies installed successfully.")
     } catch {
-        console.log(`[nextkit] Warning: Failed to install dependencies via ${pkg_manager}.`)
+        console.log(`[prisme] Warning: Failed to install dependencies via ${pkg_manager}.`)
     }
 }
 
@@ -294,7 +294,7 @@ function configure_client_metadata(dest_path: string, metadata: ClientMetadata) 
     const app_tsx_path = path.join(dest_path, "frontend/app/App.tsx")
     if (fs.existsSync(app_tsx_path)) {
         let app_content = fs.readFileSync(app_tsx_path, "utf-8")
-        app_content = app_content.replace(/Hello from Nextkit!/g, `Hello from ${title}!`)
+        app_content = app_content.replace(/Hello from Prisme!/g, `Hello from ${title}!`)
         fs.writeFileSync(app_tsx_path, app_content, "utf-8")
     }
 
@@ -315,11 +315,11 @@ function configure_client_metadata(dest_path: string, metadata: ClientMetadata) 
         let pbx_content = fs.readFileSync(pbxproj_path, "utf-8")
         pbx_content = pbx_content
             .replaceAll(
-                "PRODUCT_BUNDLE_IDENTIFIER = com.xsolutiontech.nextkit;",
+                "PRODUCT_BUNDLE_IDENTIFIER = com.xsolutiontech.prisme;",
                 `PRODUCT_BUNDLE_IDENTIFIER = ${identifier};`
             )
-            .replaceAll("PRODUCT_NAME = Nextkit;", `PRODUCT_NAME = ${title};`)
-            .replaceAll("Nextkit.app", `${title}.app`)
+            .replaceAll("PRODUCT_NAME = Prisme;", `PRODUCT_NAME = ${title};`)
+            .replaceAll("Prisme.app", `${title}.app`)
         fs.writeFileSync(pbxproj_path, pbx_content, "utf-8")
     }
 
@@ -329,7 +329,7 @@ function configure_client_metadata(dest_path: string, metadata: ClientMetadata) 
     )
     if (fs.existsSync(scheme_path)) {
         let scheme_content = fs.readFileSync(scheme_path, "utf-8")
-        scheme_content = scheme_content.replaceAll('BuildableName = "Nextkit.app"', `BuildableName = "${title}.app"`)
+        scheme_content = scheme_content.replaceAll('BuildableName = "Prisme.app"', `BuildableName = "${title}.app"`)
         fs.writeFileSync(scheme_path, scheme_content, "utf-8")
     }
 }
@@ -362,7 +362,7 @@ function merge_attach_package_json(dest_path: string, metadata: ClientMetadata):
     for (const [key, val] of Object.entries(client_scripts)) {
         if (Object.hasOwn(existing_scripts, key)) {
             if (existing_scripts[key] !== val) {
-                preserved_scripts.push(`${key} (nextkit default: ${val})`)
+                preserved_scripts.push(`${key} (prisme default: ${val})`)
             }
         } else {
             existing_scripts[key] = val
@@ -411,7 +411,7 @@ function merge_attach_tsconfig(dest_path: string) {
         fs.writeFileSync(dest_tsconfig_path, JSON.stringify(tsconfig, null, 2) + "\n", "utf-8")
     } catch {
         console.log(
-            '[nextkit] Warning: Could not parse existing tsconfig.json as strict JSON. Please ensure "frontend", "src-tauri", "cli", "vite.config.ts", and "dist" are listed in "exclude".'
+            '[prisme] Warning: Could not parse existing tsconfig.json as strict JSON. Please ensure "frontend", "src-tauri", "cli", "vite.config.ts", and "dist" are listed in "exclude".'
         )
     }
 }
@@ -434,7 +434,7 @@ function merge_attach_gitignore(dest_path: string) {
     if (missing_lines.length === 0) return
 
     const separator = content.endsWith("\n") ? "\n" : "\n\n"
-    fs.writeFileSync(dest_gitignore_path, `${content}${separator}# nextkit\n${missing_lines.join("\n")}\n`, "utf-8")
+    fs.writeFileSync(dest_gitignore_path, `${content}${separator}# prisme\n${missing_lines.join("\n")}\n`, "utf-8")
 }
 
 async function handle_create_project(ctx: CommandContext) {
@@ -444,7 +444,7 @@ async function handle_create_project(ctx: CommandContext) {
     try {
         let target_arg = ctx.args[0]
         if (!target_arg) {
-            target_arg = rl ? await prompt_text(rl, "? Project directory or name", "my-nextkit-app") : "my-nextkit-app"
+            target_arg = rl ? await prompt_text(rl, "? Project directory or name", "my-prisme-app") : "my-prisme-app"
         }
 
         const dest_path = path.resolve(process.cwd(), target_arg)
@@ -456,7 +456,7 @@ async function handle_create_project(ctx: CommandContext) {
             const entries = fs.readdirSync(dest_path)
             if (entries.length > 0) {
                 if (force) {
-                    console.log(`[nextkit] Target directory exists, removing due to force flag: ${dest_path}`)
+                    console.log(`[prisme] Target directory exists, removing due to force flag: ${dest_path}`)
                     fs.rmSync(dest_path, { recursive: true, force: true })
                 } else if (rl) {
                     const should_overwrite = await prompt_confirm(
@@ -465,10 +465,10 @@ async function handle_create_project(ctx: CommandContext) {
                         false
                     )
                     if (!should_overwrite) {
-                        console.log("[nextkit] Operation cancelled.")
+                        console.log("[prisme] Operation cancelled.")
                         return
                     }
-                    console.log(`[nextkit] Removing existing directory: ${dest_path}`)
+                    console.log(`[prisme] Removing existing directory: ${dest_path}`)
                     fs.rmSync(dest_path, { recursive: true, force: true })
                 } else {
                     throw new Error(
@@ -480,7 +480,7 @@ async function handle_create_project(ctx: CommandContext) {
 
         const metadata = await resolve_client_metadata(rl, ctx, {
             base_name: folder_name,
-            default_description: "A cross-platform application built with Nextkit"
+            default_description: "A cross-platform application built with Prisme"
         })
 
         let should_git = true
@@ -495,18 +495,18 @@ async function handle_create_project(ctx: CommandContext) {
         const pkg_manager = detect_package_manager()
         const should_install = await resolve_install_choice(rl, ctx, pkg_manager)
 
-        console.log(`\n[nextkit] Initializing new Nextkit project:`)
+        console.log(`\n[prisme] Initializing new Prisme project:`)
         console.log(`  * Directory:   ${dest_path}`)
         console.log(`  * Package:     ${kebab_name}`)
         console.log(`  * Title:       ${metadata.title}`)
         console.log(`  * Identifier:  ${metadata.identifier}`)
         console.log(`  * Port:        ${metadata.port}\n`)
 
-        console.log("[nextkit] Copying template files...")
+        console.log("[prisme] Copying template files...")
         fs.mkdirSync(dest_path, { recursive: true })
         copy_recursive(source_root, dest_path, create_copy_filter(source_root, IGNORED_EXACT_OR_DIR))
 
-        console.log("[nextkit] Configuring project metadata...")
+        console.log("[prisme] Configuring project metadata...")
 
         // 1. package.json
         const pkg_path = path.join(dest_path, "package.json")
@@ -546,9 +546,9 @@ async function handle_create_project(ctx: CommandContext) {
         if (should_git) {
             try {
                 execSync("git init", { cwd: dest_path, stdio: "ignore" })
-                console.log("[nextkit] Initialized a new Git repository.")
+                console.log("[prisme] Initialized a new Git repository.")
             } catch {
-                console.log("[nextkit] Warning: Failed to initialize Git repository.")
+                console.log("[prisme] Warning: Failed to initialize Git repository.")
             }
         }
 
@@ -557,7 +557,7 @@ async function handle_create_project(ctx: CommandContext) {
             run_dependency_install(dest_path, pkg_manager)
         }
 
-        console.log(`\n[nextkit] Project initialized successfully at ${dest_path}`)
+        console.log(`\n[prisme] Project initialized successfully at ${dest_path}`)
         console.log("\nTo get started:")
         const relative_dest = path.relative(process.cwd(), dest_path)
         if (relative_dest && relative_dest !== ".") {
@@ -591,7 +591,7 @@ async function handle_attach_project(ctx: CommandContext) {
             throw new Error(`Target directory does not exist: ${dest_path}. Use "create" to scaffold a new project.`)
         }
         if (path.resolve(dest_path) === path.resolve(source_root)) {
-            throw new Error("Cannot attach Nextkit onto its own template repository.")
+            throw new Error("Cannot attach Prisme onto its own template repository.")
         }
 
         const existing_pkg_path = path.join(dest_path, "package.json")
@@ -602,7 +602,7 @@ async function handle_attach_project(ctx: CommandContext) {
         const base_name = (typeof existing_pkg?.name === "string" && existing_pkg.name) || path.basename(dest_path)
         const default_description =
             (typeof existing_pkg?.description === "string" && existing_pkg.description) ||
-            "A cross-platform application built with Nextkit"
+            "A cross-platform application built with Prisme"
 
         const force = Boolean(ctx.options.force)
         const collision_targets = [...ATTACH_COPY_DIRS, ...ATTACH_COPY_FILES]
@@ -610,15 +610,15 @@ async function handle_attach_project(ctx: CommandContext) {
 
         if (collisions.length > 0) {
             if (force) {
-                console.log(`[nextkit] Overwriting existing client targets due to force flag: ${collisions.join(", ")}`)
+                console.log(`[prisme] Overwriting existing client targets due to force flag: ${collisions.join(", ")}`)
             } else if (rl) {
                 const should_overwrite = await prompt_confirm(
                     rl,
-                    `! Existing Nextkit paths found (${collisions.join(", ")}). Overwrite them?`,
+                    `! Existing Prisme paths found (${collisions.join(", ")}). Overwrite them?`,
                     false
                 )
                 if (!should_overwrite) {
-                    console.log("[nextkit] Operation cancelled.")
+                    console.log("[prisme] Operation cancelled.")
                     return
                 }
             } else {
@@ -632,13 +632,13 @@ async function handle_attach_project(ctx: CommandContext) {
         const pkg_manager = detect_package_manager()
         const should_install = await resolve_install_choice(rl, ctx, pkg_manager)
 
-        console.log(`\n[nextkit] Attaching Nextkit client to existing project:`)
+        console.log(`\n[prisme] Attaching Prisme client to existing project:`)
         console.log(`  * Directory:   ${dest_path}`)
         console.log(`  * Title:       ${metadata.title}`)
         console.log(`  * Identifier:  ${metadata.identifier}`)
         console.log(`  * Port:        ${metadata.port}\n`)
 
-        console.log("[nextkit] Copying frontend and native client files...")
+        console.log("[prisme] Copying frontend and native client files...")
         const filter = create_copy_filter(source_root, IGNORED_EXACT_OR_DIR)
 
         for (const rel_dir of ATTACH_COPY_DIRS) {
@@ -668,20 +668,20 @@ async function handle_attach_project(ctx: CommandContext) {
                 const cargo_content = fs.readFileSync(dst_file, "utf-8")
                 if (!cargo_content.includes("src-tauri")) {
                     console.log(
-                        '[nextkit] Note: Existing Cargo.toml preserved. Add "src-tauri" to [workspace] members if you use a Rust workspace.'
+                        '[prisme] Note: Existing Cargo.toml preserved. Add "src-tauri" to [workspace] members if you use a Rust workspace.'
                     )
                 }
             }
         }
 
-        console.log("[nextkit] Configuring client metadata & merging config files...")
+        console.log("[prisme] Configuring client metadata & merging config files...")
         configure_client_metadata(dest_path, metadata)
         const preserved_scripts = merge_attach_package_json(dest_path, metadata)
         merge_attach_tsconfig(dest_path)
         merge_attach_gitignore(dest_path)
 
         if (preserved_scripts.length > 0) {
-            console.log("[nextkit] Preserved existing package.json scripts:")
+            console.log("[prisme] Preserved existing package.json scripts:")
             for (const item of preserved_scripts) {
                 console.log(`  * ${item}`)
             }
@@ -691,7 +691,7 @@ async function handle_attach_project(ctx: CommandContext) {
             run_dependency_install(dest_path, pkg_manager)
         }
 
-        console.log(`\n[nextkit] Nextkit client attached successfully at ${dest_path}`)
+        console.log(`\n[prisme] Prisme client attached successfully at ${dest_path}`)
         console.log("\nTo get started:")
         const relative_dest = path.relative(process.cwd(), dest_path)
         if (relative_dest && relative_dest !== ".") {
@@ -728,7 +728,7 @@ async function main() {
     register_client_options(
         cli.command(
             "create",
-            "Create a new Nextkit project from this template.\n\nPositionals:\n  <directory>               Target directory path where the project will be created (e.g. '../my-app')"
+            "Create a new Prisme project from this template.\n\nPositionals:\n  <directory>               Target directory path where the project will be created (e.g. '../my-app')"
         )
     )
         .option("-g, --git", { description: "Initialize a git repository" })
@@ -743,7 +743,7 @@ async function main() {
     register_client_options(
         cli.command(
             "attach",
-            "Attach Nextkit frontend and Tauri client files to an existing project (preserving its src/ and package.json).\n\nPositionals:\n  [directory]               Existing target directory path (default: current working directory)"
+            "Attach Prisme frontend and Tauri client files to an existing project (preserving its src/ and package.json).\n\nPositionals:\n  [directory]               Existing target directory path (default: current working directory)"
         )
     ).action(handle_attach_project)
 
@@ -763,15 +763,15 @@ async function main() {
             "frontend/tsconfig.tsbuildinfo"
         ]
 
-        console.log("[nextkit] Cleaning up project caches...")
+        console.log("[prisme] Cleaning up project caches...")
         for (const target of targets) {
             const target_path = path.resolve(source_root, target)
             if (fs.existsSync(target_path)) {
-                console.log(`[nextkit] Removing ${target}...`)
+                console.log(`[prisme] Removing ${target}...`)
                 fs.rmSync(target_path, { recursive: true, force: true })
             }
         }
-        console.log("[nextkit] Project cleaned successfully.")
+        console.log("[prisme] Project cleaned successfully.")
     })
 
     const raw_args = process.argv.slice(2)
@@ -786,6 +786,6 @@ async function main() {
 
 main().catch((error) => {
     const message = error instanceof Error ? error.message : String(error)
-    console.error(`[nextkit] Error: ${message}`)
+    console.error(`[prisme] Error: ${message}`)
     process.exitCode = 1
 })

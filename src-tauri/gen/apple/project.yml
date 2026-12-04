@@ -1,6 +1,6 @@
 name: app
 options:
-  bundleIdPrefix: com.xsolutiontech.nextkit
+  bundleIdPrefix: com.xsolutiontech.prisme
   deploymentTarget:
     iOS: 15.0
 fileGroups: [../../src]
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: Nextkit
-      PRODUCT_BUNDLE_IDENTIFIER: com.xsolutiontech.nextkit
+      PRODUCT_NAME: Prisme
+      PRODUCT_BUNDLE_IDENTIFIER: com.xsolutiontech.prisme
 targetTemplates:
   app:
     type: application
